@@ -4,6 +4,8 @@ import Footer from './components/Footer'
 import Home from './pages/Home'
 import Activities from './pages/Activities'
 import Team from './pages/Team'
+import Schedule from './pages/Schedule'
+import Tronicals from './pages/Tronicals'
 
 const Page = ({ title }) => <h1 className="p-8 text-3xl font-bold">{title}</h1>
 
@@ -16,9 +18,9 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/activities" element={<Activities />} />
-            <Route path="/tronicals" element={<Page title="Tronicals" />} />
+            <Route path="/tronicals" element={<Tronicals />} />
             <Route path="/team" element={<Team />} />
-            <Route path="/schedule" element={<Page title="Schedule" />} />
+            <Route path="/schedule" element={<Schedule />} />
             <Route path="/instructions" element={<Page title="Instructions" />} />
             <Route path="*" element={<Page title="Page not found" />} />
           </Routes>
