@@ -35,7 +35,19 @@ export default function Team() {
           <h2 className="mb-3 text-xl font-bold text-sky-400">{role}</h2>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {names.map(n => (
-              <div key={n} className="rounded-xl border border-slate-800 bg-slate-900 p-4 text-center">{n}</div>
+              <div key={n} className="rounded-xl border border-slate-800 bg-slate-900 p-4 text-center">
+                <img src={`/team/${n}.jpg`} alt={n} loading="lazy"
+                onError={e => {
+                  const types = ['jpeg', 'png', 'webp']
+                  const i = Number(e.target.dataset.i || 0)
+                  if (i < types.length) {
+                    e.target.dataset.i = i + 1
+                    e.target.src = `/team/${n}.${types[i]}`
+                  } else e.target.style.display = 'none'
+                }}
+                className="mx-auto mb-3 h-24 w-24 rounded-full object-cover" />
+                {n}
+              </div>       
             ))}
           </div>
         </section>
