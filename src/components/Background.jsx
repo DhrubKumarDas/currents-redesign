@@ -8,52 +8,51 @@ export default function Background() {
     const ctx = canvas.getContext('2d')
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const mouse = { x: -999, y: -999 }
-    let dots = [], frame, t = 0
+    let traces = [], frame
 
+    const dot = (p, r, color) => {
+      ctx.fillStyle = color
+      ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fill()
+    }
     const resize = () => {
       canvas.width = window.innerWidth
       canvas.height = window.innerHeight
-      const count = Math.min(90, Math.floor(canvas.width / 16))
-      dots = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-        dx: (Math.random() - 0.5) * 0.4, dy: (Math.random() - 0.5) * 0.4,
-      }))
+      const count = Math.min(45, Math.floor(canvas.width / 30))
+      traces = Array.from({ length: count }, () => {
+        const x = Math.random() * canvas.width, y = Math.random() * canvas.height
+        const a = 40 + Math.random() * 100, b = 20 + Math.random() * 50
+        const s = Math.random() < 0.5 ? -1 : 1
+        return {
+          pts: [[x, y], [x + a, y], [x + a + b, y + b * s], [x + 2 * a + b, y + b * s]],
+          t: Math.random() * 3,
+        }
+      })
       if (still) draw()
     }
-    const line = (a, b, alpha) => {
-      ctx.strokeStyle = `rgba(56,189,248,${alpha})`
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
-    }
-    const beat = x => {
-      const p = x % 300
-      if (p > 130 && p < 145) return -60
-      if (p >= 145 && p < 160) return 30
-      return 0
-    }
     function draw() {
-      const { width: w, height: h } = canvas
-      ctx.clearRect(0, 0, w, h)
-      const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 250)
-      glow.addColorStop(0, 'rgba(14,165,233,0.18)')
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 220)
+      glow.addColorStop(0, 'rgba(245,158,11,0.15)')
       glow.addColorStop(1, 'transparent')
       ctx.fillStyle = glow
-      ctx.fillRect(0, 0, w, h)
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
 
-      dots.forEach((d, i) => {
-        d.x = (d.x + d.dx + w) % w
-        d.y = (d.y + d.dy + h) % h
-        ctx.fillStyle = '#38bdf880'
-        ctx.fillRect(d.x - 2, d.y - 2, 4, 4)
-        for (const o of dots.slice(i + 1))
-          if (Math.hypot(d.x - o.x, d.y - o.y) < 120) line(d, o, 0.12)
-        if (Math.hypot(d.x - mouse.x, d.y - mouse.y) < 180) line(d, mouse, 0.5)
-      })
+      for (const tr of traces) {
+        const { pts } = tr
+        const near = Math.hypot(pts[1][0] - mouse.x, pts[1][1] - mouse.y) < 200
+        ctx.strokeStyle = near ? '#fbbf24cc' : '#10b98133'
+        ctx.lineWidth = 2
+        ctx.beginPath()
+        pts.forEach(p => ctx.lineTo(p[0], p[1]))
+        ctx.stroke()
+        dot(pts[0], 4, ctx.strokeStyle)
+        dot(pts[3], 4, ctx.strokeStyle)
 
-      t += 2
-      ctx.strokeStyle = 'rgba(45,212,191,0.35)'
-      ctx.beginPath()
-      for (let x = 0; x < w; x += 4) ctx.lineTo(x, h * 0.8 + beat(x + t))
-      ctx.stroke()
+        tr.t = (tr.t + 0.012) % 3
+        const i = Math.floor(tr.t), f = tr.t - i
+        const [p, q] = [pts[i], pts[i + 1]]
+        dot([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f], 2.5, '#fde68a')
+      }
       if (!still) frame = requestAnimationFrame(draw)
     }
     const move = e => { mouse.x = e.clientX; mouse.y = e.clientY }

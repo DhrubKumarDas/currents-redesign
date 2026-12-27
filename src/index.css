@@ -1,15 +1,26 @@
 @import "tailwindcss";
-body { background: #020617; }
+
+@theme {
+  --color-sky-300: #fcd34d;
+  --color-sky-400: #fbbf24;
+  --color-sky-500: #f59e0b;
+  --color-sky-800: #92400e;
+  --color-slate-950: #02110d;
+  --color-slate-900: #06231b;
+  --color-slate-800: #12402f;
+  --color-slate-700: #1f5c45;
+}
+body { background: #02110d; }
 
 button, a[class*="rounded"], article, [class*="rounded-xl"] {
   transition: box-shadow .3s, transform .3s;
 }
 button:hover, a[class*="rounded"]:hover, article:hover,
 [class*="rounded-xl"]:not(form):hover {
-  box-shadow: 0 0 20px #38bdf899;
+  box-shadow: 0 0 20px #fbbf2499;
   transform: translateY(-3px);
 }
-nav a:hover { text-shadow: 0 0 10px #38bdf8; }
+nav a:hover { text-shadow: 0 0 10px #fbbf24; }
 
 
 @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
@@ -25,8 +36,8 @@ button:hover::after, a:hover::after {
   border-radius: inherit;
   pointer-events: none;
   background: conic-gradient(from var(--angle),
-    transparent 0 70%, #38bdf8 76%, transparent 78%, #fff 82%,
-    transparent 84%, #67e8f9 88%, #fff 90%, transparent 92%);
+    transparent 0 70%, #fbbf24 76%, transparent 78%, #fff 82%,
+    transparent 84%, #fde68a 88%, #fff 90%, transparent 92%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);

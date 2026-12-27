@@ -12,7 +12,7 @@ const grid = { backgroundImage: 'linear-gradient(#38bdf814 1px, transparent 1px)
 export default function Home() {
   return (
     <>
-      <section style={grid} className="px-4 py-20 text-center">
+      <section className="px-4 py-20 text-center">
         <img src="/logo.png" alt="Currents logo" className="mx-auto mb-6 h-28" />
         <h1 className="text-5xl font-extrabold sm:text-7xl">CURRENTS '26</h1>
         <p className="mt-4 text-lg tracking-widest text-sky-300">MICROELECTRONICS IN MEDICINE</p>
