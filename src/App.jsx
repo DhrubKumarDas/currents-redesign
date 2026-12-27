@@ -7,6 +7,7 @@ import Team from './pages/Team'
 import Schedule from './pages/Schedule'
 import Tronicals from './pages/Tronicals'
 import Instructions from './pages/Instructions'
+import Contact from './pages/Contact'
 
 const Page = ({ title }) => <h1 className="p-8 text-3xl font-bold">{title}</h1>
 
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/team" element={<Team />} />
             <Route path="/schedule" element={<Schedule />} />
             <Route path="/instructions" element={<Instructions />} />
+            <Route path="/contact-us" element={<Contact />} />
             <Route path="*" element={<Page title="Page not found" />} />
           </Routes>
         </main>
