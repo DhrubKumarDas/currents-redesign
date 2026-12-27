@@ -6,6 +6,7 @@ import Activities from './pages/Activities'
 import Team from './pages/Team'
 import Schedule from './pages/Schedule'
 import Tronicals from './pages/Tronicals'
+import Instructions from './pages/Instructions'
 
 const Page = ({ title }) => <h1 className="p-8 text-3xl font-bold">{title}</h1>
 
@@ -21,7 +22,7 @@ export default function App() {
             <Route path="/tronicals" element={<Tronicals />} />
             <Route path="/team" element={<Team />} />
             <Route path="/schedule" element={<Schedule />} />
-            <Route path="/instructions" element={<Page title="Instructions" />} />
+            <Route path="/instructions" element={<Instructions />} />
             <Route path="*" element={<Page title="Page not found" />} />
           </Routes>
         </main>
