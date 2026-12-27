@@ -34,7 +34,7 @@ export default function Schedule() {
           <h2 className="mb-4 text-2xl font-bold text-sky-400">{day}</h2>
           <ol className="space-y-4 border-l border-sky-800 pl-5">
             {items.map(([time, title, desc]) => (
-              <li key={title} tabIndex={0} className="cursor-pointer rounded-lg border border-slate-800 bg-slate-900 p-4 transition duration-300 hover:scale-105 hover:border-sky-400 hover:shadow-[0_0_20px_#fbbf2466] focus:scale-105 focus:border-sky-400">
+              <li key={title} tabIndex={0} className="cursor-pointer rounded-lg border border-slate-800 bg-slate-900/30 backdrop-blur-sm p-4 transition duration-300 hover:scale-105 hover:border-sky-400 hover:shadow-[0_0_20px_#fbbf2466] focus:scale-105 focus:border-sky-400">
                 <p className="text-sm text-sky-300">{time}</p>
                 <h3 className="font-bold">{title}</h3>
                 <p className="text-slate-400">{desc}</p>
