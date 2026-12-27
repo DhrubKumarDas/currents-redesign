@@ -10,3 +10,36 @@ button:hover, a[class*="rounded"]:hover, article:hover,
   transform: translateY(-3px);
 }
 nav a:hover { text-shadow: 0 0 10px #38bdf8; }
+
+
+@property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+
+button, a { position: relative; }
+a:not([class*="rounded"]), button:not([class*="rounded"]) { border-radius: 6px; }
+
+button:hover::after, a:hover::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--angle),
+    transparent 0 70%, #38bdf8 76%, transparent 78%, #fff 82%,
+    transparent 84%, #67e8f9 88%, #fff 90%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: spark 1s linear infinite, flicker .2s steps(2) infinite;
+}
+
+/* more breathing room around plain text links */
+a:not([class*="rounded"]):hover::after { inset: -5px -8px; }
+
+@keyframes spark { to { --angle: 360deg; } }
+@keyframes flicker { 50% { opacity: .5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  button::after, a::after { animation: none !important; }
+}
