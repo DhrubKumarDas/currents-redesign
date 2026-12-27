@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
+import Activities from './pages/Activities'
 
 const Page = ({ title }) => <h1 className="p-8 text-3xl font-bold">{title}</h1>
 
@@ -13,7 +14,7 @@ export default function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/activities" element={<Page title="Activities" />} />
+            <Route path="/activities" element={<Activities />} />
             <Route path="/tronicals" element={<Page title="Tronicals" />} />
             <Route path="/team" element={<Page title="Team" />} />
             <Route path="/schedule" element={<Page title="Schedule" />} />
