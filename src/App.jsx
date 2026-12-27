@@ -1,3 +1,27 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+
+const Page = ({ title }) => <h1 className="p-8 text-3xl font-bold">{title}</h1>
+
 export default function App() {
-  return <h1 className="p-8 text-3xl font-bold text-sky-500">Currents '26</h1>
+  return (
+    <BrowserRouter>
+      <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
+        <Navbar />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Page title="Home" />} />
+            <Route path="/activities" element={<Page title="Activities" />} />
+            <Route path="/tronicals" element={<Page title="Tronicals" />} />
+            <Route path="/team" element={<Page title="Team" />} />
+            <Route path="/schedule" element={<Page title="Schedule" />} />
+            <Route path="/instructions" element={<Page title="Instructions" />} />
+            <Route path="*" element={<Page title="Page not found" />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </BrowserRouter>
+  )
 }
