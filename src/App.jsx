@@ -9,6 +9,7 @@ import Schedule from './pages/Schedule'
 import Tronicals from './pages/Tronicals'
 import Instructions from './pages/Instructions'
 import Contact from './pages/Contact'
+import Background from './components/Background'
 
 const Page = ({ title }) => <h1 className="p-8 text-3xl font-bold">{title}</h1>
 
@@ -24,7 +25,8 @@ function Fade({ children }) {
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
+      <div className="flex min-h-screen flex-col text-slate-100">
+        <Background />
         <Navbar />
         <main className="flex-1">
           <Fade>

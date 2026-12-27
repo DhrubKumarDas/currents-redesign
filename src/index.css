@@ -1,1 +1,12 @@
 @import "tailwindcss";
+body { background: #020617; }
+
+button, a[class*="rounded"], article, [class*="rounded-xl"] {
+  transition: box-shadow .3s, transform .3s;
+}
+button:hover, a[class*="rounded"]:hover, article:hover,
+[class*="rounded-xl"]:not(form):hover {
+  box-shadow: 0 0 20px #38bdf899;
+  transform: translateY(-3px);
+}
+nav a:hover { text-shadow: 0 0 10px #38bdf8; }
