@@ -20,7 +20,7 @@ export default function Navbar() {
         <button className="text-2xl lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">☰</button>
         <div className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-4 pt-4 lg:flex lg:w-auto lg:flex-row lg:items-center lg:pt-0`}>
           {links.map(l => <NavLink key={l} to={`/${l.toLowerCase()}`} onClick={close} className={style}>{l}</NavLink>)}
-          <a href="https://currents.nitt.edu/accommodation" className="hover:text-sky-300">Accommodation</a>
+          <NavLink to="/accommodation" onClick={close} className={style}>Accommodation</NavLink>
           {user ? (
             <>
               <NavLink to="/dashboard" onClick={close} className={style} title={user.email}>

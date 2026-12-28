@@ -12,6 +12,7 @@ import Contact from './pages/Contact'
 import Background from './components/Background'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
+import Accommodation from './pages/Accommodation'
 
 const Page = ({ title }) => <h1 className="p-8 text-3xl font-bold">{title}</h1>
 
@@ -42,6 +43,7 @@ export default function App() {
               <Route path="/contact-us" element={<Contact />} />
               <Route path="/login" element={<Login />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/accommodation" element={<Accommodation />} />
               <Route path="*" element={<Page title="Page not found" />} />
             </Routes>
           </Fade>

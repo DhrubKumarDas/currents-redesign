@@ -12,6 +12,7 @@ export default function Dashboard() {
   if (user === undefined) return <p className="p-8 text-center">Loading...</p>
   if (!user) return <Navigate to="/login" replace />
   const name = user.displayName || user.email.split('@')[0]
+  const stay = JSON.parse(localStorage.getItem(`stay-${user.uid}`) || 'null')
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-12">
@@ -26,8 +27,7 @@ export default function Dashboard() {
       <div className="grid gap-6 md:grid-cols-2">
         <div className={box}>
           <h2 className="text-xl font-bold text-sky-400">🏠 Accommodation</h2>
-          <p className="mt-3 text-slate-400">No accommodation details yet.</p>
-        </div>
+            <p className="mt-3 text-slate-400">{stay ? `Requested: ${stay.date}, ${stay.days} day(s) (not confirmed)` : 'No accommodation details yet.'}</p>        </div>
         <div className={box}>
           <h2 className="text-xl font-bold text-sky-400">📘 Registered Workshops</h2>
           <p className="mt-3 text-slate-400">You haven't registered for any workshops yet.</p>
