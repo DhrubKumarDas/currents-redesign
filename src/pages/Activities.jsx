@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import RegisterButton from '../components/RegisterButton'
 
 const data = {
   Events: [
@@ -26,7 +27,6 @@ function Card({ item, type, i }) {
   const [more, setMore] = useState(false)
   const parts = item.info.split(' · ')
   const [date, ...tags] = parts.filter(p => p !== 'Closed')
-  const closed = parts.includes('Closed')
 
   return (
     <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }}>
@@ -35,7 +35,6 @@ function Card({ item, type, i }) {
         <div className="flex flex-1 flex-col p-6">
           <div className="flex items-center justify-between text-xs uppercase tracking-widest">
             <span className="text-emerald-400">{type}</span>
-            {closed && <span className="rounded-full border border-red-400/50 px-3 py-1 text-red-300">Closed</span>}
           </div>
           <h2 className="mt-3 text-xl font-bold">{item.title}</h2>
           <p className="mt-2 text-sm text-sky-300">📅 {date}</p>
@@ -49,6 +48,7 @@ function Card({ item, type, i }) {
             </button>
           )}
         </div>
+        <div className="px-6 pb-6"><RegisterButton title={item.title} /></div>
       </article>
     </motion.div>
   )

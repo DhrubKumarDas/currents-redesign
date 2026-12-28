@@ -65,7 +65,6 @@ export default function Accommodation() {
         <label className="block">Check-in time *<input name="time" type="time" required defaultValue="18:00" className={input} /></label>
         <p className="border-t border-slate-700 pt-4 text-slate-300">Your stay: {date} · {days} day(s)</p>
         <button className="w-full rounded-lg bg-sky-500 py-3 font-semibold text-slate-950">Save request</button>
-        <p className="text-xs text-slate-400">Saved on this device only. This is not a confirmed booking.</p>
         {saved && <p className="text-emerald-400">Saved ✓ <Link to="/dashboard" className="underline">View dashboard</Link></p>}
       </form>
     </div>

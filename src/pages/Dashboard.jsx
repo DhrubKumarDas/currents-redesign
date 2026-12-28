@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth } from '../firebase'
+import { getRegistrations } from '../registrations'
 
 const box = 'rounded-2xl border border-slate-700 bg-slate-900/60 p-6 backdrop-blur-sm'
 
@@ -13,6 +14,7 @@ export default function Dashboard() {
   if (!user) return <Navigate to="/login" replace />
   const name = user.displayName || user.email.split('@')[0]
   const stay = JSON.parse(localStorage.getItem(`stay-${user.uid}`) || 'null')
+  const regs = getRegistrations(user.uid)
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-12">
@@ -29,8 +31,8 @@ export default function Dashboard() {
           <h2 className="text-xl font-bold text-sky-400">🏠 Accommodation</h2>
             <p className="mt-3 text-slate-400">{stay ? `Requested: ${stay.date}, ${stay.days} day(s) (not confirmed)` : 'No accommodation details yet.'}</p>        </div>
         <div className={box}>
-          <h2 className="text-xl font-bold text-sky-400">📘 Registered Workshops</h2>
-          <p className="mt-3 text-slate-400">You haven't registered for any workshops yet.</p>
+          <h2 className="text-xl font-bold text-sky-400">📘 Registered Activities</h2>
+          {regs.length ? <ul className="mt-3 list-disc pl-5">{regs.map(r => <li key={r}>{r}</li>)}</ul> : <p className="mt-3 text-slate-400">You haven't registered for anything yet.</p>}
           <Link to="/activities" className="mt-4 inline-block rounded-lg border border-sky-500 px-4 py-2">Explore Activities</Link>
         </div>
       </div>
