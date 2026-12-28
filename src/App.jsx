@@ -10,6 +10,8 @@ import Tronicals from './pages/Tronicals'
 import Instructions from './pages/Instructions'
 import Contact from './pages/Contact'
 import Background from './components/Background'
+import Login from './pages/Login'
+import Dashboard from './pages/Dashboard'
 
 const Page = ({ title }) => <h1 className="p-8 text-3xl font-bold">{title}</h1>
 
@@ -38,6 +40,8 @@ export default function App() {
               <Route path="/schedule" element={<Schedule />} />
               <Route path="/instructions" element={<Instructions />} />
               <Route path="/contact-us" element={<Contact />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/dashboard" element={<Dashboard />} />
               <Route path="*" element={<Page title="Page not found" />} />
             </Routes>
           </Fade>

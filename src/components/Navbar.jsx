@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 
-const links = ['Activities', 'Tronicals', 'Team', 'Schedule', 'Instructions']
-const external = [['Accommodation', 'accommodation'], ['Dashboard', 'dashboard'], ['Login', 'login']]
+const links = ['Activities', 'Tronicals', 'Team', 'Schedule', 'Instructions', 'Dashboard', 'Login']
+const external = [['Accommodation', 'accommodation']]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
