@@ -40,7 +40,7 @@ export default function Background() {
       for (const tr of traces) {
         const { pts } = tr
         const near = Math.hypot(pts[1][0] - mouse.x, pts[1][1] - mouse.y) < 200
-        ctx.strokeStyle = near ? '#fbbf24cc' : '#10b98133'
+        ctx.strokeStyle = near ? '#dcc9a3cc' : '#10b98133'
         ctx.lineWidth = 2
         ctx.beginPath()
         pts.forEach(p => ctx.lineTo(p[0], p[1]))
@@ -51,7 +51,7 @@ export default function Background() {
         tr.t = (tr.t + 0.012) % 3
         const i = Math.floor(tr.t), f = tr.t - i
         const [p, q] = [pts[i], pts[i + 1]]
-        dot([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f], 2.5, '#fde68a')
+        dot([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f], 2.5, '#efe4cc')
       }
       if (!still) frame = requestAnimationFrame(draw)
     }

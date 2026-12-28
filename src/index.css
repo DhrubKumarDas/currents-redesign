@@ -1,9 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-sky-300: #fcd34d;
-  --color-sky-400: #fbbf24;
+  --font-sans: 'Inter', sans-serif;
+}
+
+h1, h2, h3, header a:first-child { font-family: 'Space Grotesk', sans-serif; }
+
+@theme {
+  --color-sky-300: #dcc9a3;
+  --color-sky-400: #dcc9a3;
   --color-sky-500: #f59e0b;
+  --color-slate-100: #e5e7eb;
   --color-sky-800: #92400e;
   --color-slate-950: #02110d;
   --color-slate-900: #06231b;
@@ -17,10 +25,10 @@ button, a[class*="rounded"], article, [class*="rounded-xl"] {
 }
 button:hover, a[class*="rounded"]:hover, article:hover,
 [class*="rounded-xl"]:not(form):hover {
-  box-shadow: 0 0 20px #fbbf2499;
+  box-shadow: 0 0 20px #dcc9a399;
   transform: translateY(-3px);
 }
-nav a:hover { text-shadow: 0 0 10px #fbbf24; }
+nav a:hover { text-shadow: 0 0 10px #dcc9a3; }
 
 
 @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
@@ -36,8 +44,8 @@ button:hover::after, a:hover::after {
   border-radius: inherit;
   pointer-events: none;
   background: conic-gradient(from var(--angle),
-    transparent 0 70%, #fbbf24 76%, transparent 78%, #fff 82%,
-    transparent 84%, #fde68a 88%, #fff 90%, transparent 92%);
+    transparent 0 70%, #dcc9a3 76%, transparent 78%, #fff 82%,
+    transparent 84%, #efe4cc 88%, #fff 90%, transparent 92%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
