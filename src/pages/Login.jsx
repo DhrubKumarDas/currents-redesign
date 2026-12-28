@@ -10,7 +10,7 @@ export default function Login() {
   const [error, setError] = useState('')
   const go = useNavigate()
 
-  useEffect(() => onAuthStateChanged(auth, u => u && go('/dashboard')), [go])
+  useEffect(() => onAuthStateChanged(auth, u => u && go('/')), [go])
 
   const run = action => { setError(''); action.catch(e => setError(e.code.replace('auth/', '').replaceAll('-', ' '))) }
   const submit = e => {
