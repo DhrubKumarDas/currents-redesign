@@ -8,6 +8,7 @@ const box = 'rounded-2xl border border-slate-700 bg-slate-900/60 p-6 backdrop-bl
 
 export default function Dashboard() {
   const [user, setUser] = useState()
+  const [, refresh] = useState(0)
   useEffect(() => onAuthStateChanged(auth, setUser), [])
 
   if (user === undefined) return <p className="p-8 text-center">Loading...</p>
@@ -28,8 +29,15 @@ export default function Dashboard() {
       </div>
       <div className="grid gap-6 md:grid-cols-2">
         <div className={box}>
-          <h2 className="text-xl font-bold text-sky-400">🏠 Accommodation</h2>
-            <p className="mt-3 text-slate-400">{stay ? `Requested: ${stay.date}, ${stay.days} day(s) (not confirmed)` : 'No accommodation details yet.'}</p>        </div>
+        <h2 className="text-xl font-bold text-sky-400">🏠 Accommodation</h2>
+        <p className="mt-3 text-slate-400">{stay ? `Requested: ${stay.date}, ${stay.days} day(s) (not confirmed)` : 'No accommodation details yet.'}</p>
+        {stay && (
+            <button onClick={() => { localStorage.removeItem(`stay-${user.uid}`); refresh(n => n + 1) }}
+            className="mt-4 rounded-lg border border-red-400 px-3 py-1 text-sm text-red-300">
+            Cancel request
+            </button>
+        )}
+        </div>
         <div className={box}>
           <h2 className="text-xl font-bold text-sky-400">📘 Registered Activities</h2>
           {regs.length ? <ul className="mt-3 list-disc pl-5">{regs.map(r => <li key={r}>{r}</li>)}</ul> : <p className="mt-3 text-slate-400">You haven't registered for anything yet.</p>}
