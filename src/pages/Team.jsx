@@ -27,9 +27,8 @@ const team = {
 
 function Member({ name, role }) {
   return (
-    <div className="group flex w-36 flex-col items-center text-center sm:w-44">
-      <div className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-slate-700 bg-slate-800 transition duration-300 group-hover:scale-110 group-hover:border-sky-400 group-hover:shadow-[0_0_25px_#dcc9a3] sm:h-36 sm:w-36">
-        <span className="absolute inset-0 flex items-center justify-center text-3xl font-bold text-sky-400">
+    <div tabIndex={0} className="group flex w-36 flex-col items-center text-center sm:w-44">
+      <div className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-slate-700 bg-slate-800 transition duration-300 group-hover:scale-110 group-hover:border-sky-400 group-hover:shadow-[0_0_25px_#dcc9a3] group-focus:scale-110 group-focus:border-sky-400 group-focus:shadow-[0_0_25px_#dcc9a3] sm:h-36 sm:w-36">        <span className="absolute inset-0 flex items-center justify-center text-3xl font-bold text-sky-400">
           {name.replace('Dr. ', '')[0]}
         </span>
         <img src={`/team/${name}.jpg`} alt={name} loading="lazy"
